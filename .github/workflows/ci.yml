@@ -39,13 +39,13 @@ jobs:
       - name: Verify pipeline logic (no model download)
         # 只验证预处理+切分逻辑（不下载 embedding 模型，CI 不联网到 HF）
         run: |
-          python -c "
-import sys, json
-sys.path.insert(0, '.')
-from src.preprocess import clean_text
-from src.chunker import split_text
-sample = clean_text(open('data/raw/rag-intro.md', encoding='utf-8').read())
-chunks = split_text(sample, 500, 50)
-print(f'OK: 样例文档清洗+切分 -> {len(chunks)} chunks')
-assert len(chunks) >= 1, '切分结果为空'
-"
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, '.')
+          from src.preprocess import clean_text
+          from src.chunker import split_text
+          sample = clean_text(open('data/raw/rag-intro.md', encoding='utf-8').read())
+          chunks = split_text(sample, 500, 50)
+          print('OK: 样例文档清洗+切分 -> {} chunks'.format(len(chunks)))
+          assert len(chunks) >= 1, '切分结果为空'
+          PY
