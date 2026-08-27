@@ -1,0 +1,9 @@
+[
+  {"question": "什么是 RAG？", "expected_source": "rag-intro.md"},
+  {"question": "RAG 的三个核心组件是什么？", "expected_source": "rag-intro.md"},
+  {"question": "为什么需要 RAG？", "expected_source": "rag-intro.md"},
+  {"question": "什么是 AI Agent？", "expected_source": "agent.md"},
+  {"question": "ReAct 模式的含义是什么？", "expected_source": "agent.md"},
+  {"question": "Claude Code 有哪些常用命令？", "expected_source": "claude-code.md"},
+  {"question": "如何安装 Claude Code？", "expected_source": "claude-code.md"}
+]
