@@ -39,6 +39,10 @@ cp .env.example .env        # Linux/Mac
 DEEPSEEK_API_KEY=sk-xxxx
 ```
 
+### 2.5 国内网络说明（可选）
+
+首次运行时需下载中文 embedding 模型（约 100MB）。若下载失败或卡住，代码已自动配置 Hugging Face 镜像 `hf-mirror.com` 并启用离线加载，通常无需手动操作。如需自定义镜像，在 `.env` 中设置 `HF_ENDPOINT`。
+
 ### 3. 准备知识库
 
 把你的文档（`.txt` / `.md`）放进 `data/raw/`，然后一键入库：
