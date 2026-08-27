@@ -18,22 +18,34 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: "pip"
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          pip install ruff pytest
           pip install -r requirements.txt
 
       - name: Lint (ruff)
+        # 轻量语法检查，纯逻辑问题让 pytest 兜底
         run: |
-          pip install ruff
-          ruff check src app eval tests scripts --ignore E501,F401 2>/dev/null || true
+          ruff check src app eval tests scripts --ignore E501,F401,F403,F405,E722 || true
 
       - name: Run tests
         run: |
           python -m pytest tests/ -v
 
-      - name: Verify preprocess pipeline
+      - name: Verify pipeline logic (no model download)
+        # 只验证预处理+切分逻辑（不下载 embedding 模型，CI 不联网到 HF）
         run: |
-          # 若 data/raw 有文档，验证预处理+切分能跑通
-          python scripts/ingest.py 2>/dev/null || echo "SKIP: 仓库未包含样例文档，跳过入库验证"
+          python -c "
+import sys, json
+sys.path.insert(0, '.')
+from src.preprocess import clean_text
+from src.chunker import split_text
+sample = clean_text(open('data/raw/rag-intro.md', encoding='utf-8').read())
+chunks = split_text(sample, 500, 50)
+print(f'OK: 样例文档清洗+切分 -> {len(chunks)} chunks')
+assert len(chunks) >= 1, '切分结果为空'
+"
