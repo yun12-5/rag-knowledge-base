@@ -15,6 +15,16 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT_DIR / ".env")
 
 # ---------------------------------------------------------------------------
+# Hugging Face 网络配置（国内环境自动用镜像，避免模型下载失败/卡死）
+# ---------------------------------------------------------------------------
+HF_ENDPOINT = os.getenv("HF_ENDPOINT", "https://hf-mirror.com")
+if not os.getenv("HF_HUB_OFFLINE"):
+    os.environ["HF_ENDPOINT"] = HF_ENDPOINT
+# 模型已下载到本地后，强制离线加载避免联网校验卡住
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
+# ---------------------------------------------------------------------------
 # 路径
 # ---------------------------------------------------------------------------
 DATA_RAW = ROOT_DIR / "data" / "raw"          # 原始文档（.txt / .md）
