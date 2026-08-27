@@ -1,0 +1,27 @@
+# ---- 核心 RAG ----
+chromadb>=0.4.24
+langchain>=0.1.16
+langchain-community>=0.0.36
+
+# ---- Embedding（本地中文向量化）----
+sentence-transformers>=2.2.2
+# FlagEmbedding 体积较大（重排模型 ~1.1GB），先注释掉，需要重排时再启用
+# FlagEmbedding>=1.2.10
+
+# ---- LLM（DeepSeek 走 OpenAI 兼容协议）----
+openai>=1.23.0
+
+# ---- Web 应用 ----
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+streamlit>=1.32.0
+python-multipart>=0.0.9
+
+# ---- 环境与工具 ----
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# ---- 测试 / 评估 ----
+pytest>=8.0.0
+ragas>=0.1.7
+datasets>=2.15.0
